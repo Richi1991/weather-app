@@ -1,0 +1,20 @@
+<ion-content [fullscreen]="true">
+
+  @if (loading()) {
+    <div class="loading-overlay">
+      <ion-spinner name="crescent" />
+      <p>Cargando datos meteorológicos...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-overlay">
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  <div #mapContainer class="map-container">
+    <canvas #weatherCanvas class="weather-canvas"></canvas>
+  </div>
+
+</ion-content>
